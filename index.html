@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destine Recruit CRM V6 FULL CORECT</title>
+<style>
+:root{
+  --blue:#123c8c; --blue2:#2d5fb8; --blue3:#0f2d69; --orange:#f47a1f;
+  --bg:#f4f7fc; --card:#fff; --line:#d9e1ee; --text:#1f2937; --muted:#6b7280;
+  --green:#16a34a; --red:#dc2626; --amber:#b45309;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+.header{background:linear-gradient(135deg,var(--blue3),var(--blue),var(--blue2));color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:16px;min-width:0}
+.brand img{height:54px;width:auto;display:block;object-fit:contain}
+.brand h1{margin:0;font-size:20px;line-height:1.2}
+.brand .sub{font-size:13px;opacity:.95;margin-top:4px}
+.header-actions,.toolbar,.summary-row,.actions,.modal-actions{display:flex;gap:8px;flex-wrap:wrap}
+.container{max-width:1600px;margin:0 auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 8px 24px rgba(18,60,140,.06)}
+.section-title{margin:0 0 12px 0;color:var(--blue);font-size:18px;font-weight:700}
+.btn{border:none;border-radius:8px;padding:10px 14px;font-size:14px;font-weight:700;cursor:pointer}
+.btn-orange{background:var(--orange);color:#fff}.btn-blue{background:var(--blue);color:#fff}.btn-soft{background:#eef4ff;color:var(--blue)}.btn-green{background:var(--green);color:#fff}.btn-red{background:var(--red);color:#fff}
+.btn:hover{opacity:.92}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.stat .label{font-size:12px;color:var(--muted);text-transform:uppercase;font-weight:700}
+.stat .value{font-size:28px;color:var(--blue);font-weight:800;margin-top:6px}
+.stat .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.summary-chip{background:#f5f8fe;border:1px solid var(--line);padding:8px 10px;border-radius:999px;color:var(--blue);font-size:12px;font-weight:700}
+.filters{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;color:var(--muted);font-weight:700}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:#fff;color:var(--text)}
+textarea{min-height:84px;resize:vertical}
+.layout{display:grid;grid-template-columns:1.8fr 1fr;gap:16px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:2100px}
+th,td{border-bottom:1px solid var(--line);padding:8px;font-size:12px;text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#eef4ff;color:var(--blue);font-weight:700}
+tr.row-hot td{background:#fff1f0} tr.row-priority td{background:#fff8eb}
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.status-nou{background:#e0f2fe;color:#075985}.status-contactat{background:#ede9fe;color:#5b21b6}.status-interesat{background:#dcfce7;color:#166534}.status-programat{background:#fff7ed;color:#9a3412}.status-documente{background:#fef3c7;color:#92400e}.status-acceptat{background:#dcfce7;color:#166534}.status-respins{background:#fee2e2;color:#991b1b}
+.priority-high{color:#b91c1c;font-weight:700}.priority-med{color:#b45309;font-weight:700}.priority-low{color:#1d4ed8;font-weight:700}
+.class-hot{color:#b91c1c;font-weight:800}.class-priority{color:#b45309;font-weight:800}.class-work{color:#1d4ed8;font-weight:700}.class-cold{color:#64748b;font-weight:700}
+.btn-mini{border:none;border-radius:8px;padding:6px 8px;font-size:12px;font-weight:700;cursor:pointer}
+.m-edit{background:#dbeafe;color:#1d4ed8}.m-note{background:#fff7ed;color:#9a3412}.m-wa{background:#dcfce7;color:#166534}.m-print{background:#eef4ff;color:#123c8c}.m-del{background:#fee2e2;color:#b91c1c}
+.pipelines{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.pipe{border:1px solid var(--line);border-radius:14px;background:#f8fbff;padding:10px;min-height:180px}
+.pipe h4{margin:0 0 10px 0;color:var(--blue);font-size:13px;display:flex;justify-content:space-between}
+.mini{background:#fff;border:1px solid #e8eef6;border-radius:10px;padding:8px;margin-bottom:8px;cursor:pointer}
+.mini strong{display:block;font-size:12px}.mini span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.side-list{display:flex;flex-direction:column;gap:10px}
+.side-item{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fafcff}
+.side-item strong{display:block;color:var(--blue)} .side-item small{color:var(--muted);line-height:1.4}
+.footer-note{font-size:12px;color:var(--muted);margin-top:10px}
+.empty{text-align:center;color:var(--muted);padding:18px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:999}
+.modal{background:#fff;width:min(1100px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:18px}
+.hidden{display:none!important}
+@media print{.no-print{display:none!important} body{background:#fff} .container{padding:0} .card{box-shadow:none} @page{size:A4;margin:10mm}}
+@media (max-width:1280px){.stats{grid-template-columns:repeat(3,1fr)} .filters{grid-template-columns:repeat(3,1fr)} .layout{grid-template-columns:1fr} .pipelines{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.stats,.filters,.pipelines{grid-template-columns:1fr} .header-actions,.toolbar,.modal-actions{width:100%} .header-actions .btn,.toolbar .btn,.modal-actions .btn{width:100%} .brand{flex-direction:column;align-items:flex-start} .brand img{height:46px} .brand h1{font-size:18px}}
+</style>
+</head>
+<body>
+
+<div class="header no-print">
+  <div class="brand">
+    <img src="destine-broker-logo.png" alt="Destine Broker">
+    <div>
+      <h1>DESTINE BROKER DE ASIGURARE-REASIGURARE</h1>
+      <div class="sub">Recrutare asistenți brokeraj</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-orange" onclick="openModal()">Adaugă candidat</button>
+    <button class="btn btn-soft" onclick="loadDemo()">Date demo</button>
+    <button class="btn btn-soft" onclick="triggerCSVImport()">Import CSV</button>
+    <button class="btn btn-soft" onclick="exportCSV()">Export CSV</button>
+    <button class="btn btn-soft" onclick="exportJSON()">Backup JSON</button>
+    <button class="btn btn-soft" onclick="exportExcelXML()">Export Excel</button>
+    <button class="btn btn-blue" onclick="printReport()">Print raport</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="card no-print">
+    <h3 class="section-title">Acțiuni rapide</h3>
+    <div class="toolbar">
+      <button class="btn btn-orange" onclick="openModal()">Adaugă candidat</button>
+      <button class="btn btn-soft" onclick="filterUrgent()">Arată follow-up urgent</button>
+      <button class="btn btn-soft" onclick="clearFilters()">Resetează filtrele</button>
+      <button class="btn btn-soft" onclick="openModal(null,true)">Adaugă candidat + notă</button>
+      <button class="btn btn-green" onclick="exportExcelXML()">Export Excel</button>
+      <button class="btn btn-red" onclick="resetAll()">Șterge toate datele</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="card">
+    <h3 class="section-title">Sumar operațional</h3>
+    <div class="summary-row" id="summaryRow"></div>
+  </div>
+
+  <div class="card no-print">
+    <h3 class="section-title">Filtrare și căutare</h3>
+    <div class="filters">
+      <div class="field"><label>Caută după nume, telefon, email, oraș</label><input id="searchInput" type="text" placeholder="Ex: Ionescu, 07..., Botoșani" oninput="renderAll()"></div>
+      <div class="field"><label>Status</label><select id="statusFilter" onchange="renderAll()"></select></div>
+      <div class="field"><label>Sursă recrutare</label><select id="sourceFilter" onchange="renderAll()"></select></div>
+      <div class="field"><label>Responsabil</label><select id="ownerFilter" onchange="renderAll()"></select></div>
+      <div class="field"><label>Județ</label><input id="countyFilter" type="text" placeholder="Ex: Botoșani" oninput="renderAll()"></div>
+      <div class="field"><label>Follow-up</label><select id="followupFilter" onchange="renderAll()"><option value="">Toate</option><option value="today">Astăzi sau în urmă</option><option value="future">În viitor</option><option value="empty">Nesetat</option></select></div>
+      <div class="field"><label>Nivel interes</label><select id="interestFilter" onchange="renderAll()"><option value="">Toate</option><option value="Scăzut">Scăzut</option><option value="Mediu">Mediu</option><option value="Ridicat">Ridicat</option></select></div>
+      <div class="field"><label>Experiență vânzări</label><select id="experienceFilter" onchange="renderAll()"><option value="">Toate</option><option value="Nu">Nu</option><option value="Puțină">Puțină</option><option value="Da">Da</option></select></div>
+      <div class="field"><label>Experiență în asigurări</label><select id="insuranceExpFilter" onchange="renderAll()"><option value="">Toate</option><option value="Nu">Nu</option><option value="Puțină">Puțină</option><option value="Da">Da</option></select></div>
+      <div class="field"><label>Scor minim</label><select id="scoreFilter" onchange="renderAll()"><option value="0">0</option><option value="25">25</option><option value="50">50</option><option value="70">70</option><option value="85">85</option></select></div>
+      <div class="field" style="grid-column:span 2;"><label>Cuvânt-cheie în observații / notițe</label><input id="noteFilter" type="text" placeholder="Ex: Zoom, part-time, recomandare" oninput="renderAll()"></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="card">
+        <h3 class="section-title">Lista candidaților</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nume</th><th>Contact</th><th>Telefon rapid</th><th>Oraș / Județ</th><th>Sursă</th><th>Status</th><th>Interes</th><th>Exp. vânzări</th><th>Exp. asigurări</th><th>Scor</th><th>Clasificare</th><th>Prioritate</th><th>Responsabil</th><th>Follow-up</th><th>Next best action</th><th>Observații</th><th>Acțiuni</th>
+              </tr>
+            </thead>
+            <tbody id="candidateTable"></tbody>
+          </table>
+        </div>
+        <div class="footer-note">Datele sunt salvate local în browser prin localStorage. Se recomandă backup JSON periodic.</div>
+      </div>
+
+      <div class="card no-print">
+        <h3 class="section-title">Pipeline recrutare</h3>
+        <div class="pipelines" id="pipeline"></div>
+      </div>
+    </div>
+
+    <div class="no-print">
+      <div class="card">
+        <h3 class="section-title">Rapoarte executive</h3>
+        <div class="side-list" id="topSources"></div>
+        <div style="height:10px"></div>
+        <div class="side-list" id="topOwners"></div>
+        <div style="height:10px"></div>
+        <div class="side-list" id="statusSummary"></div>
+      </div>
+      <div class="card">
+        <h3 class="section-title">Remindere follow-up</h3>
+        <div class="side-list" id="reminderList"></div>
+      </div>
+      <div class="card">
+        <h3 class="section-title">Activitate recentă</h3>
+        <div class="side-list" id="timelineList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="csvFileInput" accept=".csv" class="hidden">
+<input type="file" id="jsonFileInput" accept=".json" class="hidden">
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3 id="modalTitle">Adaugă candidat</h3>
+    <div class="filters">
+      <div class="field"><label>Nume complet</label><input id="f_nume" type="text"></div>
+      <div class="field"><label>Telefon</label><input id="f_telefon" type="text"></div>
+      <div class="field"><label>Email</label><input id="f_email" type="email"></div>
+      <div class="field"><label>Oraș</label><input id="f_oras" type="text"></div>
+      <div class="field"><label>Județ</label><input id="f_judet" type="text"></div>
+      <div class="field"><label>Vârstă</label><input id="f_varsta" type="number" min="18" max="99"></div>
+      <div class="field"><label>Ocupație actuală</label><input id="f_ocupatie" type="text"></div>
+      <div class="field"><label>Sursă recrutare</label><input id="f_sursa" type="text"></div>
+      <div class="field"><label>Nivel interes</label><select id="f_interes"><option>Scăzut</option><option>Mediu</option><option>Ridicat</option></select></div>
+      <div class="field"><label>Experiență în vânzări</label><select id="f_experienta"><option>Nu</option><option>Puțină</option><option>Da</option></select></div>
+      <div class="field"><label>Status</label><select id="f_status"></select></div>
+      <div class="field"><label>Responsabil</label><input id="f_responsabil" type="text"></div>
+      <div class="field"><label>Data contactului</label><input id="f_dataContact" type="date"></div>
+      <div class="field"><label>Data următorului follow-up</label><input id="f_followup" type="date"></div>
+      <div class="field"><label>Rezultat discuție</label><input id="f_rezultat" type="text"></div>
+      <div class="field" style="grid-column:span 3;"><label>Următoarea acțiune</label><input id="f_actiune" type="text"></div>
+      <div class="field"><label>Disponibilitate</label><input id="f_disponibilitate" type="text" placeholder="part-time / full-time / seara"></div>
+      <div class="field"><label>Experiență asigurări</label><select id="f_expAsigurari"><option>Nu</option><option>Puțină</option><option>Da</option></select></div>
+      <div class="field"><label>Studii</label><input id="f_studii" type="text"></div>
+      <div class="field"><label>Canal preferat</label><select id="f_canal"><option>Telefon</option><option>WhatsApp</option><option>Email</option><option>Zoom</option></select></div>
+      <div class="field"><label>Localitate țintă</label><input id="f_tinta" type="text"></div>
+      <div class="field"><label>Tag-uri</label><input id="f_tags" type="text"></div>
+      <div class="field" style="grid-column:span 6;"><label>Observații</label><textarea id="f_observatii"></textarea></div>
+      <div class="field" style="grid-column:span 6;"><label>Notă internă nouă</label><textarea id="f_notaInterna"></textarea></div>
+    </div>
+    <div class="modal-actions">
+      <div><button class="btn btn-soft" onclick="closeModal()">Renunță</button> <button class="btn btn-soft" onclick="loadJSON()">Restore JSON</button></div>
+      <div><button class="btn btn-orange" onclick="saveCandidate()">Salvează</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY='destine_recruit_crm_v6_full_corect';
+const ACTIVITY_KEY='destine_recruit_crm_v6_full_corect_activity';
+const STATUSES=['Nou','Contactat','Interesat','Programat la discuție','Documente trimise','Acceptat','Respins'];
+let candidates=[]; let activityLog=[]; let editingId=null;
+
+// ------- utilities -------
+function escapeHtml(x){return String(x ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;')}
+function escapeXml(x){return String(x ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function value(id){return document.getElementById(id).value.trim()}
+function setValue(id,val){document.getElementById(id).value=val||''}
+function loadCandidates(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')}catch(e){return []}}
+function saveCandidates(){localStorage.setItem(STORAGE_KEY,JSON.stringify(candidates))}
+function loadActivity(){try{return JSON.parse(localStorage.getItem(ACTIVITY_KEY)||'[]')}catch(e){return []}}
+function saveActivity(){localStorage.setItem(ACTIVITY_KEY,JSON.stringify(activityLog.slice(0,150)))}
+function addActivity(text){activityLog.unshift({text,at:new Date().toISOString()});saveActivity()}
+function formatDate(dateStr){if(!dateStr)return '-';const p=dateStr.split('-');if(p.length!==3)return dateStr;return `${p[2]}.${p[1]}.${p[0]}`}
+function formatDateTime(iso){const d=new Date(iso);if(isNaN(d))return iso||'-';const pad=n=>String(n).padStart(2,'0');return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function groupCount(arr){return arr.reduce((acc,x)=>{acc[x]=(acc[x]||0)+1;return acc},{})}
+function statusClass(status){return {'Nou':'status-nou','Contactat':'status-contactat','Interesat':'status-interesat','Programat la discuție':'status-programat','Documente trimise':'status-documente','Acceptat':'status-acceptat','Respins':'status-respins'}[status]||'status-nou'}
+function normalizePhoneForCall(phone){let p=String(phone||'').replace(/\s+/g,'');if(p.startsWith('00'))p='+'+p.slice(2);if(p.startsWith('0'))p='+4'+p;if(!p.startsWith('+')&&/^4\d+$/.test(p))p='+'+p;return p}
+function normalizePhoneForWhatsApp(phone){let p=String(phone||'').replace(/\D/g,'');if(p.startsWith('00'))p=p.slice(2);if(p.startsWith('0'))p='4'+p;return p}
+
+// ------- scoring -------
+function computeScore(c){
+  const conversion=computeConversionScore(c);
+  const production=computeProductionScore(c);
+  return Math.max(0,Math.min(Math.round(conversion*0.6+production*0.4),100));
+}
+function computeConversionScore(c){
+  let score=0;
+  if(c.interes==='Ridicat')score+=30; else if(c.interes==='Mediu')score+=18; else score+=6;
+  const statusPoints={'Nou':5,'Contactat':10,'Interesat':18,'Programat la discuție':25,'Documente trimise':35,'Acceptat':50,'Respins':0};
+  score+=statusPoints[c.status]||0;
+  if(c.followup)score+=10;
+  if(isFollowupUrgent(c))score+=10;
+  return Math.min(score,100);
+}
+function computeProductionScore(c){
+  let score=0;
+  if(c.experienta==='Da')score+=30; else if(c.experienta==='Puțină')score+=15;
+  if(c.expAsigurari==='Da')score+=25; else if(c.expAsigurari==='Puțină')score+=10;
+  if(c.disponibilitate){
+    const d=c.disponibilitate.toLowerCase();
+    if(d.includes('full'))score+=25; else if(d.includes('part'))score+=12; else if(d.includes('flex')||d.includes('seara'))score+=15;
+  }
+  if(c.tags){
+    const t=c.tags.toLowerCase();
+    if(t.includes('prospect bun'))score+=15;
+    if(t.includes('recomandare'))score+=10;
+  }
+  return Math.min(score,100);
+}
+function classifyCandidate(c){
+  const score=computeScore(c);
+  if(c.status==='Acceptat')return 'FINALIZAT';
+  if(c.status==='Respins')return 'RESPINS';
+  if(score>=80)return '🔥 RECRUTEAZĂ ACUM';
+  if(score>=65)return '⚡ PRIORITAR';
+  if(score>=50)return '🟡 ÎN LUCRU';
+  return '❄️ RECE';
+}
+function classificationClass(label){
+  if(label.includes('RECRUTEAZĂ'))return 'class-hot';
+  if(label.includes('PRIORITAR'))return 'class-priority';
+  if(label.includes('ÎN LUCRU'))return 'class-work';
+  return 'class-cold';
+}
+function nextBestAction(c){
+  if(c.status==='Nou')return 'Sună candidat';
+  if(c.status==='Contactat')return 'Calificare + prezentare';
+  if(c.status==='Interesat')return 'Programează discuție';
+  if(c.status==='Programat la discuție')return 'Ține întâlnirea';
+  if(c.status==='Documente trimise')return 'Follow-up documente';
+  if(c.status==='Acceptat')return 'Onboarding';
+  return 'Monitorizare';
+}
+function priorityLabel(score,c){
+  if(c.status==='Acceptat')return {label:'Finalizat',className:'priority-low'};
+  if(c.status==='Respins')return {label:'Închis',className:'priority-low'};
+  if(isFollowupUrgent(c)||score>=75)return {label:'Ridicată',className:'priority-high'};
+  if(score>=50)return {label:'Medie',className:'priority-med'};
+  return {label:'Normală',className:'priority-low'};
+}
+function isFollowupUrgent(c){
+  const today=new Date().toISOString().slice(0,10);
+  return !!c.followup && c.followup<=today && !['Acceptat','Respins'].includes(c.status);
+}
+function renderFollowupCell(c){
+  if(!c.followup)return '-';
+  const urgent=isFollowupUrgent(c);
+  return `${formatDate(c.followup)}<br><span style="font-size:11px;${urgent?'color:#b91c1c;font-weight:700;':'color:#6b7280;'}">${urgent?'urgent':'planificat'}</span>`;
+}
+function getUrgentCandidates(){return candidates.filter(isFollowupUrgent)}
+
+// ------- init -------
+function init(){
+  candidates=loadCandidates();
+  activityLog=loadActivity();
+  document.getElementById('statusFilter').innerHTML='<option value="">Toate</option>'+STATUSES.map(s=>`<option value="${s}">${s}</option>`).join('');
+  document.getElementById('f_status').innerHTML=STATUSES.map(s=>`<option value="${s}">${s}</option>`).join('');
+  document.getElementById('f_status').value='Nou';
+  document.getElementById('csvFileInput').addEventListener('change',handleCSVImport);
+  document.getElementById('jsonFileInput').addEventListener('change',handleJSONImport);
+  document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});
+  renderAll();
+}
+function getFilteredCandidates(){
+  const q=document.getElementById('searchInput').value.trim().toLowerCase();
+  const status=document.getElementById('statusFilter').value;
+  const source=document.getElementById('sourceFilter').value;
+  const owner=document.getElementById('ownerFilter').value;
+  const county=document.getElementById('countyFilter').value.trim().toLowerCase();
+  const followupMode=document.getElementById('followupFilter').value;
+  const interest=document.getElementById('interestFilter').value;
+  const experience=document.getElementById('experienceFilter').value;
+  const insuranceExp=document.getElementById('insuranceExpFilter').value;
+  const scoreFilter=Number(document.getElementById('scoreFilter').value||'0');
+  const noteFilter=document.getElementById('noteFilter').value.trim().toLowerCase();
+  const today=new Date().toISOString().slice(0,10);
+
+  return candidates.filter(c=>{
+    const haystack=[c.nume,c.telefon,c.email,c.oras,c.judet,c.sursa,c.observatii,c.tags,(c.notes||[]).map(n=>n.text).join(' ')].join(' ').toLowerCase();
+    if(q && !haystack.includes(q))return false;
+    if(status && c.status!==status)return false;
+    if(source && c.sursa!==source)return false;
+    if(owner && c.responsabil!==owner)return false;
+    if(county && !(c.judet||'').toLowerCase().includes(county))return false;
+    if(interest && c.interes!==interest)return false;
+    if(experience && c.experienta!==experience)return false;
+    if(insuranceExp && c.expAsigurari!==insuranceExp)return false;
+    if(computeScore(c)<scoreFilter)return false;
+    if(noteFilter && !haystack.includes(noteFilter))return false;
+    if(followupMode==='today' && (!c.followup || c.followup>today))return false;
+    if(followupMode==='future' && (!c.followup || c.followup<=today))return false;
+    if(followupMode==='empty' && c.followup)return false;
+    return true;
+  });
+}
+function renderAll(){renderExecutiveReports();renderSummary();renderStats();renderFilters();renderTable();renderPipeline();renderReminders();renderActivity()}
+function renderExecutiveReports(){
+  const data=getFilteredCandidates();
+  const sources=Object.entries(groupCount(data.map(c=>c.sursa||'Necunoscut'))).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const owners=Object.entries(groupCount(data.map(c=>c.responsabil||'Nealocat'))).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const statuses=STATUSES.map(s=>[s,data.filter(c=>c.status===s).length]);
+  document.getElementById('topSources').innerHTML='<div class="side-item"><strong>Top surse de recrutare</strong><small>'+(sources.length?sources.map(([k,v])=>`${escapeHtml(k)}: ${v}`).join('<br>'):'Fără date')+'</small></div>';
+  document.getElementById('topOwners').innerHTML='<div class="side-item"><strong>Top recrutori / responsabili</strong><small>'+(owners.length?owners.map(([k,v])=>`${escapeHtml(k)}: ${v}`).join('<br>'):'Fără date')+'</small></div>';
+  document.getElementById('statusSummary').innerHTML='<div class="side-item"><strong>Distribuție pe statusuri</strong><small>'+statuses.map(([k,v])=>`${escapeHtml(k)}: ${v}`).join('<br>')+'</small></div>';
+}
+function renderSummary(){
+  const total=candidates.length;
+  const accepted=candidates.filter(c=>c.status==='Acceptat').length;
+  const conv=total?Math.round((accepted/total)*100):0;
+  const urgent=getUrgentCandidates().length;
+  const hot=candidates.filter(c=>computeScore(c)>=80 && !['Acceptat','Respins'].includes(c.status)).length;
+  const topSources=Object.entries(groupCount(candidates.map(c=>c.sursa||'Necunoscut'))).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n,c])=>`${n}: ${c}`);
+  document.getElementById('summaryRow').innerHTML=[`Leaduri totale: ${total}`,`Conversie acceptare: ${conv}%`,`Follow-up urgent: ${urgent}`,`Candidați HOT: ${hot}`,...(topSources.length?topSources:['Fără surse încă'])].map(x=>`<span class="summary-chip">${escapeHtml(x)}</span>`).join('');
+}
+function renderStats(){
+  const data=getFilteredCandidates();
+  const accepted=data.filter(c=>c.status==='Acceptat').length;
+  const inProcess=data.filter(c=>['Interesat','Programat la discuție','Documente trimise'].includes(c.status)).length;
+  const due=data.filter(c=>isFollowupUrgent(c)).length;
+  const avgScore=data.length?Math.round(data.reduce((s,c)=>s+computeScore(c),0)/data.length):0;
+  const docs=data.filter(c=>c.status==='Documente trimise').length;
+  const stats=[{label:'Total candidați',value:data.length,sub:'după filtrele active'},{label:'În proces',value:inProcess,sub:'interesați / discuții / documente'},{label:'Acceptați',value:accepted,sub:'conversie finală'},{label:'Follow-up urgent',value:due,sub:'astăzi sau în urmă'},{label:'Scor mediu',value:avgScore,sub:'potențial estimat'},{label:'Documente trimise',value:docs,sub:'etapă avansată'}];
+  document.getElementById('stats').innerHTML=stats.map(s=>`<div class="stat"><div class="label">${s.label}</div><div class="value">${s.value}</div><div class="sub">${s.sub}</div></div>`).join('');
+}
+function renderFilters(){
+  const fillSelect=(id,values,firstLabel)=>{
+    const el=document.getElementById(id); const current=el.value;
+    const unique=[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ro'));
+    el.innerHTML=`<option value="">${firstLabel}</option>`+unique.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+    el.value=unique.includes(current)?current:'';
+  };
+  fillSelect('sourceFilter',candidates.map(c=>c.sursa),'Toate');
+  fillSelect('ownerFilter',candidates.map(c=>c.responsabil),'Toți');
+}
+function renderPhoneQuickCell(c){if(!c.telefon)return '-';const tel=normalizePhoneForCall(c.telefon);return `<a href="tel:${escapeHtml(tel)}">📞 Sună</a>`}
+function renderTable(){
+  const rows=getFilteredCandidates().sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||'')).map(c=>{
+    const score=computeScore(c);
+    const priority=priorityLabel(score,c);
+    const notesCount=(c.notes||[]).length;
+    const cls=classifyCandidate(c);
+    const rowClass=score>=80 && !['Acceptat','Respins'].includes(c.status)?'row-hot':(score>=65 && !['Acceptat','Respins'].includes(c.status)?'row-priority':'');
+    return `<tr class="${rowClass}">
+      <td><strong>${escapeHtml(c.nume||'-')}</strong><br><span style="color:#6b7280;font-size:11px">${escapeHtml(c.ocupatie||'')}</span><br><span style="color:#94a3b8;font-size:11px">${notesCount} note</span></td>
+      <td>${escapeHtml(c.telefon||'-')}<br>${escapeHtml(c.email||'')}</td>
+      <td>${renderPhoneQuickCell(c)}</td>
+      <td>${escapeHtml(c.oras||'-')}<br>${escapeHtml(c.judet||'')}</td>
+      <td>${escapeHtml(c.sursa||'-')}<br><span style="color:#6b7280;font-size:11px">${escapeHtml(c.tags||'')}</span></td>
+      <td><span class="badge ${statusClass(c.status)}">${escapeHtml(c.status||'-')}</span></td>
+      <td>${escapeHtml(c.interes||'-')}</td>
+      <td>${escapeHtml(c.experienta||'-')}</td>
+      <td>${escapeHtml(c.expAsigurari||'-')}</td>
+      <td><strong>${score}</strong></td>
+      <td><span class="${classificationClass(cls)}">${escapeHtml(cls)}</span></td>
+      <td><span class="${priority.className}">${priority.label}</span></td>
+      <td>${escapeHtml(c.responsabil||'-')}</td>
+      <td>${renderFollowupCell(c)}</td>
+      <td>${escapeHtml(nextBestAction(c))}<br><span style="color:#6b7280;font-size:11px">${escapeHtml(c.canal||'')}</span></td>
+      <td>${escapeHtml((c.observatii||'').slice(0,90))}</td>
+      <td><div class="actions"><button class="btn-mini m-edit" onclick="editCandidate('${c.id}')">Editează</button><button class="btn-mini m-note" onclick="addQuickNote('${c.id}')">Notă</button><button class="btn-mini m-wa" onclick="openWhatsApp('${c.id}')">WhatsApp</button><button class="btn-mini m-print" onclick="printCandidateSheet('${c.id}')">Fișă</button><button class="btn-mini m-del" onclick="deleteCandidate('${c.id}')">Șterge</button></div></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('candidateTable').innerHTML=rows||'<tr><td colspan="17" class="empty">Nu există candidați pentru filtrele selectate.</td></tr>';
+}
+function renderPipeline(){
+  const data=getFilteredCandidates();
+  document.getElementById('pipeline').innerHTML=STATUSES.map(status=>{
+    const items=data.filter(c=>c.status===status).sort((a,b)=>computeScore(b)-computeScore(a));
+    return `<div class="pipe"><h4><span>${status}</span><span>${items.length}</span></h4>${items.slice(0,8).map(c=>`<div class="mini" onclick="editCandidate('${c.id}')"><strong>${escapeHtml(c.nume||'-')}</strong><span>${escapeHtml(c.telefon||'')}</span><span>${escapeHtml(c.oras||'')}${c.oras&&c.judet?', ':''}${escapeHtml(c.judet||'')}</span><span>Scor: ${computeScore(c)} | ${escapeHtml(c.responsabil||'-')}</span></div>`).join('')||'<span style="color:#94a3b8;font-size:11px">Fără candidați</span>'}</div>`;
+  }).join('');
+}
+function renderReminders(){
+  const urgent=getFilteredCandidates().filter(c=>isFollowupUrgent(c)).sort((a,b)=>(a.followup||'').localeCompare(b.followup||''));
+  const future=getFilteredCandidates().filter(c=>c.followup && !isFollowupUrgent(c)).sort((a,b)=>(a.followup||'').localeCompare(b.followup||''));
+  const merged=[...urgent,...future].slice(0,8);
+  document.getElementById('reminderList').innerHTML=merged.length?merged.map(c=>`<div class="side-item"><strong>${escapeHtml(c.nume)}</strong><small>${escapeHtml(c.status)} · ${escapeHtml(c.responsabil||'-')}<br>Follow-up: ${formatDate(c.followup)} · Acțiune: ${escapeHtml(nextBestAction(c))}</small></div>`).join(''):'<div class="side-item"><strong>Niciun reminder</strong><small>Nu există follow-up-uri pentru filtrele curente.</small></div>';
+}
+function renderActivity(){
+  document.getElementById('timelineList').innerHTML=activityLog.slice(0,8).map(a=>`<div class="side-item"><strong>${escapeHtml(a.text)}</strong><small>${formatDateTime(a.at)}</small></div>`).join('')||'<div class="side-item"><strong>Istoric gol</strong><small>Activitatea va apărea aici pe măsură ce lucrezi.</small></div>';
+}
+function openModal(id=null,focusNote=false){
+  if(id){const c=candidates.find(x=>x.id===id);if(c)fillForm(c)} else clearForm();
+  document.getElementById('modalBackdrop').style.display='flex';
+  if(focusNote) setTimeout(()=>document.getElementById('f_notaInterna').focus(),50);
+}
+function closeModal(){document.getElementById('modalBackdrop').style.display='none';clearForm()}
+function clearForm(){
+  editingId=null;
+  document.getElementById('modalTitle').textContent='Adaugă candidat';
+  ['f_nume','f_telefon','f_email','f_oras','f_judet','f_varsta','f_ocupatie','f_sursa','f_responsabil','f_dataContact','f_followup','f_rezultat','f_actiune','f_observatii','f_disponibilitate','f_studii','f_tinta','f_tags','f_notaInterna'].forEach(id=>document.getElementById(id).value='');
+  setValue('f_interes','Scăzut'); setValue('f_experienta','Nu'); setValue('f_status','Nou'); setValue('f_expAsigurari','Nu'); setValue('f_canal','Telefon');
+}
+function fillForm(c){
+  editingId=c.id;
+  document.getElementById('modalTitle').textContent='Editează candidat';
+  [['f_nume',c.nume],['f_telefon',c.telefon],['f_email',c.email],['f_oras',c.oras],['f_judet',c.judet],['f_varsta',c.varsta],['f_ocupatie',c.ocupatie],['f_sursa',c.sursa],['f_responsabil',c.responsabil],['f_dataContact',c.dataContact],['f_followup',c.followup],['f_rezultat',c.rezultat],['f_actiune',c.actiune],['f_observatii',c.observatii],['f_disponibilitate',c.disponibilitate],['f_studii',c.studii],['f_tinta',c.tinta],['f_tags',c.tags]].forEach(([id,val])=>setValue(id,val));
+  setValue('f_interes',c.interes||'Scăzut'); setValue('f_experienta',c.experienta||'Nu'); setValue('f_status',c.status||'Nou'); setValue('f_expAsigurari',c.expAsigurari||'Nu'); setValue('f_canal',c.canal||'Telefon'); setValue('f_notaInterna','');
+}
+function saveCandidate(){
+  const existing=editingId?candidates.find(x=>x.id===editingId):null;
+  const noteText=value('f_notaInterna');
+  const item={id:editingId||crypto.randomUUID(),nume:value('f_nume'),telefon:value('f_telefon'),email:value('f_email'),oras:value('f_oras'),judet:value('f_judet'),varsta:value('f_varsta'),ocupatie:value('f_ocupatie'),sursa:value('f_sursa'),interes:value('f_interes'),experienta:value('f_experienta'),status:value('f_status'),responsabil:value('f_responsabil'),dataContact:value('f_dataContact'),followup:value('f_followup'),rezultat:value('f_rezultat'),actiune:value('f_actiune'),observatii:value('f_observatii'),disponibilitate:value('f_disponibilitate'),expAsigurari:value('f_expAsigurari'),studii:value('f_studii'),canal:value('f_canal'),tinta:value('f_tinta'),tags:value('f_tags'),notes:[...(existing?.notes||[])],createdAt:existing?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString()};
+  if(!item.nume)return alert('Completează cel puțin numele candidatului.');
+  if(!item.telefon && !item.email)return alert('Completează telefon sau email pentru contact.');
+  if(noteText)item.notes.unshift({text:noteText,at:new Date().toISOString()});
+  const idx=candidates.findIndex(c=>c.id===item.id);
+  if(idx>=0){candidates[idx]=item;addActivity(`Actualizat candidat: ${item.nume}`)} else {candidates.push(item);addActivity(`Adăugat candidat: ${item.nume}`)}
+  saveCandidates();closeModal();renderAll();
+}
+function editCandidate(id){openModal(id)}
+function addQuickNote(id){
+  const c=candidates.find(x=>x.id===id);if(!c)return;
+  const text=prompt(`Notă internă pentru ${c.nume}:`);
+  if(!text||!text.trim())return;
+  c.notes=c.notes||[];c.notes.unshift({text:text.trim(),at:new Date().toISOString()});c.updatedAt=new Date().toISOString();
+  saveCandidates();addActivity(`Notă adăugată pentru: ${c.nume}`);renderAll();
+}
+function deleteCandidate(id){
+  const c=candidates.find(x=>x.id===id);if(!c)return;
+  if(!confirm(`Ștergi candidatul ${c.nume}?`))return;
+  candidates=candidates.filter(x=>x.id!==id);saveCandidates();addActivity(`Șters candidat: ${c.nume}`);renderAll();
+}
+function openWhatsApp(id){
+  const c=candidates.find(x=>x.id===id);if(!c||!c.telefon)return alert('Candidatul nu are telefon completat.');
+  const phone=normalizePhoneForWhatsApp(c.telefon);
+  const text=encodeURIComponent(`Bună ziua, ${c.nume}. Vă contactez în legătură cu oportunitatea de colaborare ca asistent în brokeraj. Când ați putea discuta câteva minute?`);
+  window.open(`https://wa.me/${phone}?text=${text}`,'_blank');addActivity(`Deschis WhatsApp pentru: ${c.nume}`);
+}
+function printCandidateSheet(id){
+  const c=candidates.find(x=>x.id===id);if(!c)return;
+  const html=`<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><title>Fișă candidat</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#1f2937}h1{color:#123c8c;margin:0 0 8px}.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.badge{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef4ff;color:#123c8c;font-weight:700}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}.card{border:1px solid #d8e2f0;border-radius:14px;padding:14px;margin-top:14px}.label{font-size:12px;color:#6b7280;text-transform:uppercase;font-weight:700;margin-bottom:4px}.value{font-size:14px}.notes{white-space:pre-wrap;line-height:1.5}</style></head><body><div class="top"><div><h1>${escapeHtml(c.nume||'')}</h1><div class="badge">${escapeHtml(classifyCandidate(c))}</div></div><div><strong>Scor:</strong> ${computeScore(c)}<br><strong>Prioritate:</strong> ${escapeHtml(priorityLabel(computeScore(c),c).label)}</div></div><div class="card"><div class="grid"><div><div class="label">Telefon</div><div class="value">${escapeHtml(c.telefon||'-')}</div></div><div><div class="label">Email</div><div class="value">${escapeHtml(c.email||'-')}</div></div><div><div class="label">Oraș / Județ</div><div class="value">${escapeHtml((c.oras||'')+((c.oras&&c.judet)?', ':'')+(c.judet||'-'))}</div></div><div><div class="label">Sursă</div><div class="value">${escapeHtml(c.sursa||'-')}</div></div><div><div class="label">Status</div><div class="value">${escapeHtml(c.status||'-')}</div></div><div><div class="label">Responsabil</div><div class="value">${escapeHtml(c.responsabil||'-')}</div></div><div><div class="label">Interes</div><div class="value">${escapeHtml(c.interes||'-')}</div></div><div><div class="label">Experiență vânzări</div><div class="value">${escapeHtml(c.experienta||'-')}</div></div><div><div class="label">Experiență asigurări</div><div class="value">${escapeHtml(c.expAsigurari||'-')}</div></div><div><div class="label">Disponibilitate</div><div class="value">${escapeHtml(c.disponibilitate||'-')}</div></div><div><div class="label">Follow-up</div><div class="value">${escapeHtml(formatDate(c.followup))}</div></div><div><div class="label">Next best action</div><div class="value">${escapeHtml(nextBestAction(c))}</div></div></div></div><div class="card"><div class="label">Observații</div><div class="value notes">${escapeHtml(c.observatii||'-')}</div></div><div class="card"><div class="label">Tag-uri</div><div class="value notes">${escapeHtml(c.tags||'-')}</div></div><div class="card"><div class="label">Notițe interne</div><div class="value notes">${escapeHtml((c.notes||[]).map(n=>`${formatDateTime(n.at)} - ${n.text}`).join('\\n')||'-')}</div></div></body></html>`;
+  const win=window.open('','_blank');if(!win)return alert('Browserul a blocat fereastra de print.');
+  win.document.open();win.document.write(html);win.document.close();win.focus();setTimeout(()=>win.print(),250);addActivity(`Fișă candidat deschisă pentru print: ${c.nume}`);
+}
+function triggerCSVImport(){document.getElementById('csvFileInput').click()}
+function splitCSVLine(line,delimiter){
+  const result=[];let current='';let inQuotes=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(ch==='"'){if(inQuotes&&line[i+1]==='"'){current+='"';i++;}else inQuotes=!inQuotes;}
+    else if(ch===delimiter&&!inQuotes){result.push(current);current='';}
+    else current+=ch;
+  }
+  result.push(current);return result;
+}
+function normalizeHeader(h){return String(h||'').trim().toLowerCase().replace(/[ăâ]/g,'a').replace(/î/g,'i').replace(/[șş]/g,'s').replace(/[țţ]/g,'t')}
+function parseCSV(text){
+  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);
+  if(lines.length<2)return [];
+  const delimiter=(lines[0].match(/;/g)||[]).length>=(lines[0].match(/,/g)||[]).length?';':',';
+  const headers=splitCSVLine(lines[0],delimiter).map(normalizeHeader);
+  return lines.slice(1).map(line=>{const cells=splitCSVLine(line,delimiter);const obj={};headers.forEach((h,i)=>obj[h]=(cells[i]||'').trim());return obj;});
+}
+function mapInterest(v){const x=String(v||'').toLowerCase();if(x.includes('rid'))return 'Ridicat';if(x.includes('med'))return 'Mediu';return 'Scăzut'}
+function mapExperience(v){const x=String(v||'').toLowerCase();if(x.includes('da'))return 'Da';if(x.includes('put'))return 'Puțină';return 'Nu'}
+function mapStatus(v){const n=String(v||'').toLowerCase();return STATUSES.find(s=>s.toLowerCase()===n)||'Nou'}
+function mapImportedRow(r){
+  const nume=r.nume||r['nume complet']||r.candidat||'';
+  if(!nume)return null;
+  return {id:crypto.randomUUID(),nume,telefon:r.telefon||r.mobil||'',email:r.email||'',oras:r.oras||r.localitate||'',judet:r.judet||'',varsta:r.varsta||'',ocupatie:r.ocupatie||'',sursa:r.sursa||r['sursa recrutare']||'Import CSV',interes:mapInterest(r.interes||r['nivel interes']||'Mediu'),experienta:mapExperience(r.experienta||r['experienta vanzari']||'Nu'),status:mapStatus(r.status||'Nou'),responsabil:r.responsabil||'',dataContact:r['data contact']||'',followup:r.followup||r['data urmatorului follow-up']||'',rezultat:r.rezultat||'',actiune:r.actiune||r['urmatoarea actiune']||'',observatii:r.observatii||'',disponibilitate:r.disponibilitate||'',expAsigurari:mapExperience(r['experienta asigurari']||'Nu'),studii:r.studii||'',canal:r.canal||'Telefon',tinta:r.tinta||r.zona||'',tags:r.tags||'',notes:[],createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+}
+function handleCSVImport(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{try{const rows=parseCSV(String(reader.result||''));if(!rows.length)return alert('Fișier CSV gol sau invalid.');const imported=rows.map(mapImportedRow).filter(Boolean);if(!imported.length)return alert('Nu s-au putut importa înregistrări valide.');candidates=[...candidates,...imported];saveCandidates();addActivity(`Import CSV: ${imported.length} candidați`);renderAll();alert(`Import realizat: ${imported.length} candidați.`);}catch(e){alert('Importul CSV a eșuat. Verifică delimitatorul și anteturile.')}finally{event.target.value=''}};
+  reader.readAsText(file,'utf-8');
+}
+function exportCSV(){
+  if(!candidates.length)return alert('Nu există date de exportat.');
+  const headers=['Nume','Telefon','Email','Oraș','Județ','Vârstă','Ocupație','Sursă','Interes','Experiență','Experiență asigurări','Status','Responsabil','Data contact','Follow-up','Rezultat','Acțiune','Observații','Disponibilitate','Studii','Canal','Țintă','Tag-uri','Scor','Nr. note'];
+  const rows=candidates.map(c=>[c.nume,c.telefon,c.email,c.oras,c.judet,c.varsta,c.ocupatie,c.sursa,c.interes,c.experienta,c.expAsigurari,c.status,c.responsabil,c.dataContact,c.followup,c.rezultat,c.actiune,c.observatii,c.disponibilitate,c.studii,c.canal,c.tinta,c.tags,computeScore(c),(c.notes||[]).length]);
+  const csv=[headers,...rows].map(row=>row.map(v=>`"${String(v||'').replace(/"/g,'""')}"`).join(';')).join('\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='destine_recruit_crm_v6_full_corect.csv';a.click();URL.revokeObjectURL(a.href);addActivity('Export CSV realizat');
+}
+function exportExcelXML(){
+  const data=getFilteredCandidates();if(!data.length)return alert('Nu există date de exportat.');
+  const rows=data.map(c=>({Nume:c.nume||'',Telefon:c.telefon||'',Email:c.email||'',Oras:c.oras||'',Judet:c.judet||'',Sursa:c.sursa||'',Status:c.status||'',Interes:c.interes||'',Experienta:c.experienta||'',ExpAsigurari:c.expAsigurari||'',Responsabil:c.responsabil||'',FollowUp:c.followup||'',NextAction:nextBestAction(c),Scor:computeScore(c),Clasificare:classifyCandidate(c),Prioritate:priorityLabel(computeScore(c),c).label,Observatii:c.observatii||'',Taguri:c.tags||''}));
+  const headers=Object.keys(rows[0]);
+  const xmlRows=rows.map(row=>`<Row>${headers.map(h=>`<Cell><Data ss:Type="String">${escapeXml(String(row[h]??''))}</Data></Cell>`).join('')}</Row>`).join('');
+  const xml=`<?xml version="1.0"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Candidati"><Table><Row>${headers.map(h=>`<Cell><Data ss:Type="String">${escapeXml(h)}</Data></Cell>`).join('')}</Row>${xmlRows}</Table></Worksheet></Workbook>`;
+  const blob=new Blob([xml],{type:'application/vnd.ms-excel'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='destine_recruit_crm_v6_full_corect.xls';a.click();URL.revokeObjectURL(a.href);addActivity('Export Excel realizat');
+}
+function exportJSON(){
+  const payload={exportedAt:new Date().toISOString(),app:'Destine Recruit CRM V6 FULL CORECT',candidates,activityLog};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='destine_recruit_crm_v6_full_corect_backup.json';a.click();URL.revokeObjectURL(a.href);addActivity('Backup JSON exportat');
+}
+function loadJSON(){document.getElementById('jsonFileInput').click()}
+function handleJSONImport(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{try{const parsed=JSON.parse(String(reader.result||'{}'));if(!Array.isArray(parsed.candidates))throw new Error('Invalid');candidates=parsed.candidates;activityLog=Array.isArray(parsed.activityLog)?parsed.activityLog:[];saveCandidates();saveActivity();addActivity('Restore JSON realizat');renderAll();closeModal();alert('Restore JSON realizat cu succes.')}catch(e){alert('Fișier JSON invalid.')}finally{event.target.value=''}};
+  reader.readAsText(file,'utf-8');
+}
+function resetAll(){if(!confirm('Ștergi toate datele salvate local?'))return;candidates=[];activityLog=[];saveCandidates();saveActivity();renderAll()}
+function filterUrgent(){document.getElementById('followupFilter').value='today';renderAll()}
+function clearFilters(){['searchInput','countyFilter','noteFilter'].forEach(id=>document.getElementById(id).value='');['statusFilter','sourceFilter','ownerFilter','followupFilter','interestFilter','experienceFilter','insuranceExpFilter'].forEach(id=>document.getElementById(id).value='');document.getElementById('scoreFilter').value='0';renderAll()}
+function printReport(){
+  const data=getFilteredCandidates();
+  const accepted=data.filter(c=>c.status==='Acceptat').length;
+  const urgent=data.filter(c=>isFollowupUrgent(c)).length;
+  const avgScore=data.length?Math.round(data.reduce((s,c)=>s+computeScore(c),0)/data.length):0;
+  const rowsHtml=data.map(c=>`<tr><td>${escapeHtml(c.nume||'')}</td><td>${escapeHtml(c.telefon||'')}</td><td>${escapeHtml((c.oras||'')+((c.oras&&c.judet)?', ':'')+(c.judet||''))}</td><td>${escapeHtml(c.sursa||'')}</td><td>${escapeHtml(c.status||'')}</td><td>${escapeHtml(c.expAsigurari||'')}</td><td>${computeScore(c)}</td><td>${escapeHtml(c.responsabil||'')}</td><td>${escapeHtml(formatDate(c.followup))}</td><td>${escapeHtml(nextBestAction(c))}</td></tr>`).join('');
+  const html=`<!DOCTYPE html><html lang="ro"><head><meta charset="utf-8"><title>Raport recrutare</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#1f2937}.print-header{display:flex;align-items:center;gap:10px;border-bottom:2px solid #123c8c;padding-bottom:6px;margin-bottom:12px}.print-header img{height:40px;width:auto}.print-title{width:100%;text-align:center;font-weight:800;color:#123c8c}.print-title div:last-child{font-size:12px;margin-top:2px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #cfd8e3;padding:6px;text-align:left}th{background:#eef4ff}.print-footer{margin-top:18px;display:flex;justify-content:space-between;font-size:12px}</style></head><body><div class="print-header"><img src="destine-broker-logo.png" alt="Destine Broker"><div class="print-title">DESTINE BROKER DE ASIGURARE-REASIGURARE<div>Raport recrutare asistenți brokeraj</div></div></div><div style="margin-bottom:10px;font-size:12px"><strong>Total candidați:</strong> ${data.length} &nbsp; | &nbsp; <strong>Acceptați:</strong> ${accepted} &nbsp; | &nbsp; <strong>Follow-up urgent:</strong> ${urgent} &nbsp; | &nbsp; <strong>Scor mediu:</strong> ${avgScore}</div><table><tr><th>Nume</th><th>Telefon</th><th>Oraș</th><th>Sursă</th><th>Status</th><th>Exp. asigurări</th><th>Scor</th><th>Responsabil</th><th>Follow-up</th><th>Acțiune</th></tr>${rowsHtml||'<tr><td colspan="10">Nu există date.</td></tr>'}</table><div class="print-footer"><div>Data: ${new Date().toLocaleDateString('ro-RO')}</div><div>Semnătură recruiter __________________</div></div></body></html>`;
+  const w=window.open('','_blank');if(!w)return alert('Browserul a blocat fereastra de print.');w.document.open();w.document.write(html);w.document.close();w.focus();setTimeout(()=>w.print(),250);
+}
+function loadDemo(){
+  if(candidates.length && !confirm('Există deja date. Adaugi peste cele existente?'))return;
+  const demo=[
+    {nume:'Andrei Ionescu',telefon:'0722123456',email:'andrei.ionescu@email.ro',oras:'Botoșani',judet:'Botoșani',varsta:'29',ocupatie:'Agent vânzări',sursa:'Facebook',interes:'Ridicat',experienta:'Da',status:'Interesat',responsabil:'Trifan',dataContact:'2026-03-22',followup:'2026-03-26',rezultat:'Vrea detalii',actiune:'Trimis prezentare',observatii:'Comunicativ, interes pentru venit suplimentar.',disponibilitate:'Seara',expAsigurari:'Nu',studii:'Facultate',canal:'WhatsApp',tinta:'Botoșani',tags:'prospect bun, part-time',notes:[{text:'De revenit joi după ora 18:00.',at:new Date().toISOString()}]},
+    {nume:'Elena Popa',telefon:'0744556677',email:'elena.popa@email.ro',oras:'Suceava',judet:'Suceava',varsta:'35',ocupatie:'Profesor',sursa:'Recomandare',interes:'Mediu',experienta:'Puțină',status:'Contactat',responsabil:'Trifan',dataContact:'2026-03-23',followup:'2026-03-25',rezultat:'Revine după weekend',actiune:'Sunat din nou',observatii:'Preferă activitate part-time.',disponibilitate:'Part-time',expAsigurari:'Nu',studii:'Master',canal:'Telefon',tinta:'Suceava',tags:'educatie, part-time, recomandare',notes:[]},
+    {nume:'Mihai Pavel',telefon:'0733111222',email:'mihai.pavel@email.ro',oras:'Iași',judet:'Iași',varsta:'41',ocupatie:'Consultant',sursa:'OLX',interes:'Ridicat',experienta:'Da',status:'Programat la discuție',responsabil:'Coord. Nord',dataContact:'2026-03-24',followup:'2026-03-27',rezultat:'Programat Zoom',actiune:'Discuție online',observatii:'Experiență comercială bună.',disponibilitate:'Full-time',expAsigurari:'Puțină',studii:'Facultate',canal:'Zoom',tinta:'Iași',tags:'full-time, zoom',notes:[{text:'Trimis link Zoom.',at:new Date().toISOString()}]},
+    {nume:'Ramona Dobre',telefon:'0766001100',email:'ramona.dobre@email.ro',oras:'Piatra-Neamț',judet:'Neamț',varsta:'31',ocupatie:'Operator relații clienți',sursa:'Facebook',interes:'Scăzut',experienta:'Puțină',status:'Respins',responsabil:'Trifan',dataContact:'2026-03-20',followup:'',rezultat:'Nu este interesată',actiune:'-',observatii:'Nu dorește schimbare acum.',disponibilitate:'Part-time',expAsigurari:'Nu',studii:'Liceu',canal:'Telefon',tinta:'Neamț',tags:'rece',notes:[]},
+    {nume:'Cristian Luca',telefon:'0755999888',email:'cristian.luca@email.ro',oras:'Bacău',judet:'Bacău',varsta:'27',ocupatie:'Freelancer',sursa:'TikTok',interes:'Ridicat',experienta:'Da',status:'Documente trimise',responsabil:'Coord. Est',dataContact:'2026-03-24',followup:'2026-03-28',rezultat:'Așteaptă documentele',actiune:'Follow-up dosar',observatii:'Poate intra rapid în proces.',disponibilitate:'Flexibil',expAsigurari:'Nu',studii:'Facultate',canal:'WhatsApp',tinta:'Bacău',tags:'rapid, dosar',notes:[{text:'A cerut detalii despre comisionare.',at:new Date().toISOString()}]}
+  ].map(x=>({...x,id:crypto.randomUUID(),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}));
+  candidates=[...candidates,...demo];saveCandidates();addActivity(`Date demo adăugate: ${demo.length} candidați`);renderAll();
+}
+init();
+</script>
+</body>
+</html>
